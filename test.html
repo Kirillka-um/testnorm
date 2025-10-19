@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Telegram Mini App</title>
+    <script>
+        // Функция для отправки данных боту
+        async function sendNotificationToBot() {
+            try {
+                // Проверяем, что мы находимся в Telegram Web App
+                if (window.Telegram && window.Telegram.WebApp) {
+                    // Формируем данные для отправки
+                    const data = {
+                        action: 'page_visited',
+                        page: window.location.pathname
+                    };
+
+                    // Отправляем данные боту
+                    await window.Telegram.WebApp.sendData(JSON.stringify(data));
+                }
+            } catch (error) {
+                console.error('Ошибка при отправке данных:', error);
+            }
+        }
+
+        // Обработчик загрузки страницы
+        window.addEventListener('DOMContentLoaded', () => {
+            // Проверяем, текущая ли это нужная страница
+            if (window.location.pathname === '/your-target-page') {
+                sendNotificationToBot();
+            }
+        });
+    </script>
+</head>
+<body>
+    <!-- Контент вашей страницы -->
+    <h1>Добро пожаловать на целевую страницу!</h1>
+</body>
+</html>
